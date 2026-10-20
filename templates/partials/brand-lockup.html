@@ -1,0 +1,3 @@
+{#- Header logo. Override with your own templates/partials/brand-lockup.html (an inline SVG works best;
+    give it class="brand-lockup" so it picks up the header sizing). Default: the short brand name in the display face. -#}
+<span class="brand-lockup brand-lockup--text">{{ config.extra.brand_short | default(value=config.title) }}</span>

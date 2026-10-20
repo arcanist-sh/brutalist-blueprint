@@ -1,0 +1,33 @@
+# Brutalist Blueprint Theme
+# A technical, monospace-heavy aesthetic with grid lines and borders
+
+name = "brutalist-blueprint"
+description = "A brutalist tech blueprint theme with monospace fonts and grid aesthetics"
+license = "MIT"
+homepage = "https://github.com/arcanist-sh/brutalist-blueprint"
+min_version = "0.19.0"
+
+[author]
+name = "arcanist.sh"
+homepage = "https://arcanist.sh"
+
+[extra]
+# Theme supports both light and dark modes
+
+# Defaults for the landing page and footers; set your own under
+# [extra.product] in config.toml. Sections with an empty value are omitted.
+[extra.product]
+tagline = ""
+subtitle = ""
+footer_tagline = ""
+footer_note = ""
+footer_links = []
+features_title = "Features"
+features_subtitle = ""
+features = []
+profiles = []
+install_methods = []
+faq = []
+
+[extra.product.benchmarks]
+enabled = false
