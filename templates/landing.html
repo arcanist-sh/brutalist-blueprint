@@ -44,7 +44,7 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
 
                     <!-- Install Widget -->
                     {% if config.extra.product.install_methods %}
-                    {% set default_method = config.extra.product.install_methods | filter(attribute="default", value=true) | first %}
+                    {% set default_method = [m for m in config.extra.product.install_methods if m.default] | first %}
                     {% if default_method %}
                     <div class="install-widget">
                         <div class="install-widget__header">
@@ -61,7 +61,7 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
                                     aria-label="Install via {{ method.label }}"
                                     title="{{ method.label }}"
                                 >
-                                    {{ method.icon | safe }}
+                                    {{ method.icon | default(value="") | safe }}
                                     <span class="install-widget__method-label">{{ method.label }}</span>
                                 </button>
                                 {% endfor %}
@@ -125,7 +125,8 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
 
                     <div class="hero__actions" style="margin-top: 2rem">
                         <a
-                            href="{{ config.extra.docs_url | default(value='/docs/') }}"
+                            {%- set docs_href = config.extra.docs_url | default(value='/docs/') %}
+                            href="{% if docs_href is starting_with(pat='/') %}{{ get_url(path=docs_href | trim_start(pat='/')) | safe }}{% else %}{{ docs_href }}{% endif %}"
                             class="btn btn--primary"
                         >
                             Get Started
@@ -177,7 +178,7 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
                     {% for feature in config.extra.product.features %}
                     <div class="feature">
                         <div class="feature__icon">
-                            {{ feature.icon | safe }}
+                            {{ feature.icon | default(value="") | safe }}
                         </div>
                         <h3 class="feature__title">{{ feature.title }}</h3>
                         <p class="feature__description">
@@ -278,7 +279,7 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
                 {% if config.extra.product.benchmarks.cta_url %}
                 <div class="benchmarks__cta">
                     <a
-                        href="{{ config.extra.product.benchmarks.cta_url }}"
+                        href="{% if config.extra.product.benchmarks.cta_url is starting_with(pat='/') %}{{ get_url(path=config.extra.product.benchmarks.cta_url | trim_start(pat='/')) | safe }}{% else %}{{ config.extra.product.benchmarks.cta_url }}{% endif %}"
                         class="btn btn--secondary"
                     >
                         {{ config.extra.product.benchmarks.cta_text |
@@ -344,11 +345,13 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
                         >
                             <div class="profile-content">
                                 <div class="profile-content__info">
+                                    {% if profile.flag %}
                                     <div class="profile-content__header">
                                         <code class="profile-content__flag"
-                                            >--profile={{ profile.id }}</code
+                                            >{{ profile.flag }}</code
                                         >
                                     </div>
+                                    {% endif %}
                                     <p class="profile-content__description">
                                         {{ profile.description }}
                                     </p>
@@ -366,7 +369,7 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
                                     >
                                         <span>{{ profile.example_file }}</span>
                                     </div>
-                                    <pre><code class="language-haskell">{{ profile.example_code }}</code></pre>
+                                    <pre><code{% if profile.language %} class="language-{{ profile.language }}"{% endif %}>{{ profile.example_code }}</code></pre>
                                 </div>
                             </div>
                         </div>
@@ -409,7 +412,8 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
                 </div>
                 <div class="content-section__cta">
                     {%- set docs_fallback = config.extra.docs_url | default(value='/docs/') %}
-                    <a href="{{ config.extra.product.docs_button_url | default(value=docs_fallback) }}" class="btn btn--secondary">
+                    {%- set docs_button = config.extra.product.docs_button_url | default(value=docs_fallback) %}
+                    <a href="{% if docs_button is starting_with(pat='/') %}{{ get_url(path=docs_button | trim_start(pat='/')) | safe }}{% else %}{{ docs_button }}{% endif %}" class="btn btn--secondary">
                         Full Documentation
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -509,7 +513,7 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
                         <div class="footer__links">
                             {% for link in group.links %}
                             <a
-                                href="{% if link.external %}{{ link.url }}{% else %}{{ get_url(path=link.url | trim_start_matches(pat='/')) | safe }}{% endif %}"
+                                href="{% if link.external %}{{ link.url }}{% else %}{{ get_url(path=link.url | trim_start(pat='/')) | safe }}{% endif %}"
                                 class="footer__link"
                                 {%
                                 if
