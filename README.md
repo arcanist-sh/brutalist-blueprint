@@ -1,4 +1,9 @@
-# brutalist-blueprint
+<a href="https://github.com/arcanist-sh/brutalist-blueprint">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+    <img src=".github/assets/banner-light.png" alt="brutalist-blueprint, a Zola theme: technical drawings for developer tools.">
+  </picture>
+</a>
 
 A [Zola](https://www.getzola.org) theme for developer tools and compilers: technical-drawing
 grid lines, hard borders, monospace everywhere, and a slowly turning wireframe in the hero.
