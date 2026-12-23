@@ -112,7 +112,7 @@ question = "Is acme a real compiler?"
 answer = "No. It is the demo content of the <a href=\"https://github.com/arcanist-sh/brutalist-blueprint\">brutalist-blueprint</a> theme. Replace it with your own."
 [[extra.product.faq]]
 question = "Which Zola version does the theme need?"
-answer = "Zola 0.22."
+answer = "Zola 0.23 or newer."
 
 [extra.product.benchmarks]
 enabled = true

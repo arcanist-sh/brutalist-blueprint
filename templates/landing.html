@@ -44,7 +44,7 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
 
                     <!-- Install Widget -->
                     {% if config.extra.product.install_methods %}
-                    {% set default_method = config.extra.product.install_methods | filter(attribute="default", value=true) | first %}
+                    {% set default_method = [m for m in config.extra.product.install_methods if m.default] | first %}
                     {% if default_method %}
                     <div class="install-widget">
                         <div class="install-widget__header">
@@ -511,7 +511,7 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
                         <div class="footer__links">
                             {% for link in group.links %}
                             <a
-                                href="{% if link.external %}{{ link.url }}{% else %}{{ get_url(path=link.url | trim_start_matches(pat='/')) | safe }}{% endif %}"
+                                href="{% if link.external %}{{ link.url }}{% else %}{{ get_url(path=link.url | trim_start(pat='/')) | safe }}{% endif %}"
                                 class="footer__link"
                                 {%
                                 if

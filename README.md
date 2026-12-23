@@ -56,8 +56,8 @@ template = "landing.html"
 Pages use `page.html` by default. Blog posts go in a section that sets
 `sort_by = "date"`, `template = "blog-section.html"` and `page_template = "blog-post.html"`.
 
-The theme is built and tested with Zola 0.22. Zola 0.23 changed the template engine, and this
-theme does not support it yet.
+The theme is built and tested with Zola 0.23. Zola 0.23 changed the template engine, so this
+version does not run on Zola 0.22 or older.
 
 ## Configuration
 
