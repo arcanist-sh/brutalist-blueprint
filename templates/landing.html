@@ -61,7 +61,7 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
                                     aria-label="Install via {{ method.label }}"
                                     title="{{ method.label }}"
                                 >
-                                    {{ method.icon | safe }}
+                                    {{ method.icon | default(value="") | safe }}
                                     <span class="install-widget__method-label">{{ method.label }}</span>
                                 </button>
                                 {% endfor %}
@@ -177,7 +177,7 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
                     {% for feature in config.extra.product.features %}
                     <div class="feature">
                         <div class="feature__icon">
-                            {{ feature.icon | safe }}
+                            {{ feature.icon | default(value="") | safe }}
                         </div>
                         <h3 class="feature__title">{{ feature.title }}</h3>
                         <p class="feature__description">
@@ -344,11 +344,13 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
                         >
                             <div class="profile-content">
                                 <div class="profile-content__info">
+                                    {% if profile.flag %}
                                     <div class="profile-content__header">
                                         <code class="profile-content__flag"
-                                            >--profile={{ profile.id }}</code
+                                            >{{ profile.flag }}</code
                                         >
                                     </div>
+                                    {% endif %}
                                     <p class="profile-content__description">
                                         {{ profile.description }}
                                     </p>
@@ -366,7 +368,7 @@ config.extra.product.tagline }}{% endblock %} {% block content %}
                                     >
                                         <span>{{ profile.example_file }}</span>
                                     </div>
-                                    <pre><code class="language-haskell">{{ profile.example_code }}</code></pre>
+                                    <pre><code{% if profile.language %} class="language-{{ profile.language }}"{% endif %}>{{ profile.example_code }}</code></pre>
                                 </div>
                             </div>
                         </div>

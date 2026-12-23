@@ -1,0 +1,150 @@
+# The demo site of the brutalist-blueprint theme: a fictional compiler called acme.
+# `zola serve` in this directory renders it. To use the theme on your own site, add it as a
+# theme instead (see README.md); the [extra] tables below repeat theme.toml's defaults,
+# because Zola reads those only when the theme is used as a theme.
+
+base_url = "https://example.com"
+title = "acme"
+description = "A fictional compiler: the demo site of the brutalist-blueprint theme for Zola."
+default_language = "en"
+compile_sass = true
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+[markdown]
+[markdown.highlighting]
+style = "class"
+light_theme = "catppuccin-latte"
+dark_theme = "catppuccin-mocha"
+
+[extra]
+brand_short = "acme"
+github_repo = "https://github.com/arcanist-sh/brutalist-blueprint"
+docs_url = "/docs/"
+author = "The acme authors"
+programming_language = "Rust"
+keywords = "compiler, demo, zola theme, brutalist-blueprint"
+
+[extra.social]
+github = "https://github.com/arcanist-sh/brutalist-blueprint"
+
+[[extra.nav_links]]
+name = "Docs"
+url = "/docs/"
+
+[[extra.nav_links]]
+name = "Reference"
+dropdown = true
+[[extra.nav_links.items]]
+name = "Getting started"
+url = "/docs/getting-started/"
+desc = "Install and compile a first program"
+[[extra.nav_links.items]]
+name = "Theme on GitHub"
+url = "https://github.com/arcanist-sh/brutalist-blueprint"
+desc = "The brutalist-blueprint source"
+external = true
+
+[[extra.nav_links]]
+name = "Blog"
+url = "/blog/"
+
+[extra.product]
+tagline = "acme compiler"
+subtitle = "A fictional compiler that turns small programs into fast native binaries. Everything on this site is demo content for the brutalist-blueprint theme."
+badge = "demo"
+releases_url = "https://github.com/arcanist-sh/brutalist-blueprint"
+docs_button_url = "/docs/"
+features_title = "Features"
+features_subtitle = "Placeholder features, to show the grid."
+footer_tagline = "Fast. Correct. Fictional."
+footer_note = "Demo content. brutalist-blueprint is MIT licensed."
+
+[[extra.product.install_methods]]
+id = "script"
+label = "Script"
+command = "curl -fsSL https://example.com/acme/install.sh | sh"
+default = true
+[[extra.product.install_methods]]
+id = "cargo"
+label = "Cargo"
+command = "cargo install acme-compiler"
+
+[[extra.product.features]]
+title = "Native code"
+description = "Compiles straight to machine code for the platform you build on."
+[[extra.product.features]]
+title = "One binary"
+description = "Compiler, formatter and test runner ship as one executable."
+[[extra.product.features]]
+title = "Readable errors"
+description = "Every error names the span, what was expected and how to fix it."
+[[extra.product.features]]
+title = "Incremental"
+description = "Only what changed is rebuilt, so the second build is the fast one."
+
+[[extra.product.profiles]]
+id = "hello"
+name = "Hello"
+description = "The smallest program."
+example_file = "main.acme"
+example_code = """fn main() {
+    print("hello, world")
+}"""
+usage = "acme run main.acme"
+[[extra.product.profiles]]
+id = "fib"
+name = "Recursion"
+description = "A function, a branch and a loop."
+example_file = "fib.acme"
+example_code = """fn fib(n: Int) -> Int {
+    if n < 2 { n } else { fib(n - 1) + fib(n - 2) }
+}
+
+fn main() {
+    for i in 1..10 { print(fib(i)) }
+}"""
+usage = "acme build fib.acme -o fib && ./fib"
+
+[[extra.product.faq]]
+question = "Is acme a real compiler?"
+answer = "No. It is the demo content of the <a href=\"https://github.com/arcanist-sh/brutalist-blueprint\">brutalist-blueprint</a> theme. Replace it with your own."
+[[extra.product.faq]]
+question = "Which Zola version does the theme need?"
+answer = "Zola 0.22."
+
+[extra.product.benchmarks]
+enabled = true
+title = "Benchmarks"
+subtitle = "Placeholder figures, to show the bars."
+cta_text = "Read the docs"
+cta_url = "/docs/"
+[[extra.product.benchmarks.stats]]
+label = "Cold build"
+speedup = "3.1×"
+native = "1.2s"
+native_label = "acme"
+cabal = "3.7s"
+baseline_label = "baseline"
+hx_percent = 32
+[[extra.product.benchmarks.stats]]
+label = "No-op rebuild"
+speedup = "8.0×"
+native = "0.1s"
+native_label = "acme"
+cabal = "0.8s"
+baseline_label = "baseline"
+hx_percent = 12
+
+[[extra.product.footer_links]]
+title = "Docs"
+[[extra.product.footer_links.links]]
+text = "Getting started"
+url = "/docs/getting-started/"
+[[extra.product.footer_links]]
+title = "Project"
+[[extra.product.footer_links.links]]
+text = "GitHub"
+url = "https://github.com/arcanist-sh/brutalist-blueprint"
+external = true

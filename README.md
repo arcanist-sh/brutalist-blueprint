@@ -8,6 +8,7 @@
 A [Zola](https://www.getzola.org) theme for developer tools and compilers: technical-drawing
 grid lines, hard borders, monospace everywhere, and a slowly turning wireframe in the hero.
 It began as the design of the original [bhc](https://arcanist.sh/bhc/) website; the screenshots below are that site.
+The repository also holds a demo site for a fictional compiler: run `zola serve` in a clone to see it.
 
 ![brutalist-blueprint landing page, dark mode](screenshots/home-dark.png)
 
@@ -55,7 +56,8 @@ template = "landing.html"
 Pages use `page.html` by default. Blog posts go in a section that sets
 `sort_by = "date"`, `template = "blog-section.html"` and `page_template = "blog-post.html"`.
 
-The theme is built and tested with Zola 0.22.
+The theme is built and tested with Zola 0.22. Zola 0.23 changed the template engine, and this
+theme does not support it yet.
 
 ## Configuration
 
@@ -132,6 +134,7 @@ id = "script"
 label = "Script"
 command = "curl -fsSL https://example.com/install.sh | sh"
 default = true                            # the tab shown first
+icon = """<svg …></svg>"""                # optional
 
 [[extra.product.features]]
 title = "Fast"
@@ -145,6 +148,8 @@ description = "The smallest program."
 example_file = "main.acme"
 example_code = """print("hello")"""
 usage = "acme run main.acme"
+flag = "--release"                        # optional label above the description
+language = "rust"                         # optional class for the code block
 
 [[extra.product.faq]]
 question = "Is it production-ready?"

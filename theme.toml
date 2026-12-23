@@ -2,10 +2,10 @@
 # A technical, monospace-heavy aesthetic with grid lines and borders
 
 name = "brutalist-blueprint"
-description = "A brutalist tech blueprint theme with monospace fonts and grid aesthetics"
+description = "A theme for developer tools and compilers: technical-drawing grid lines, hard borders, monospace type, a turning wireframe hero, a config-driven landing page with install tabs, code examples, benchmarks and an FAQ, plus docs pages and a blog."
 license = "MIT"
 homepage = "https://github.com/arcanist-sh/brutalist-blueprint"
-min_version = "0.19.0"
+min_version = "0.22.0"
 
 [author]
 name = "arcanist.sh"
