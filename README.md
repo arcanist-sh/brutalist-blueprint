@@ -8,7 +8,8 @@
 A [Zola](https://www.getzola.org) theme for developer tools and compilers: technical-drawing
 grid lines, hard borders, monospace everywhere, and a slowly turning wireframe in the hero.
 It began as the design of the original [bhc](https://arcanist.sh/bhc/) website; the screenshots below are that site.
-The repository also holds a demo site for a fictional compiler: run `zola serve` in a clone to see it.
+The repository also holds a demo site for a fictional compiler, [live here](https://arcanist-sh.github.io/brutalist-blueprint/);
+run `zola serve` in a clone to see it locally.
 
 ![brutalist-blueprint landing page, dark mode](screenshots/home-dark.png)
 
